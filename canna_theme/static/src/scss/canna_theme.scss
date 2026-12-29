@@ -1,0 +1,247 @@
+// itsm Colors
+$itsm-blue: #00685e;
+$itsm-yellow: #c5ddda;
+$itsm-yellow-hover: #c5ddda;
+$itsm-btn-text: hsl(0, 0%, 20%);
+$itsm-white: #fff;
+$itsm-gray: #6c757d;
+
+// Buttons
+$btn-primary-color: $itsm-white;
+$btn-primary-bg: $itsm-blue;
+$btn-primary-border: $itsm-blue;
+
+// Navbar
+
+$navbar-inverse-bg: $itsm-blue;
+$navbar-inverse-border: $itsm-blue;
+
+$navbar-inverse-link-color: $itsm-white;
+$navbar-inverse-link-hover-color: $itsm-blue;
+$navbar-inverse-link-hover-bg: transparent;
+
+$navbar-inverse-link-active-color: $itsm-yellow;
+$navbar-inverse-link-active-bg: transparent;
+
+// Side Menu
+// @odoo-control-panel-background-color: @itsm-blue;
+// @odoo-main-text-color: @itsm-white;
+
+// @odoo-brand-optional: @itsm-yellow;
+.o_menu_systray {
+    .dropdown-toggle {
+        &:hover {
+            color: $itsm-yellow !important;
+            // background-color: $navbar-inverse-bg  !important;
+        }
+    }
+}
+.o_main_navbar {
+    background-color: $navbar-inverse-bg !important;
+    .o_menu_sections,
+    .o_navbar_apps_menu {
+        color: $itsm-white !important;
+        .o_nav_entry,
+        .dropdown,
+        .dropdown-toggle {
+            background-color: transparent !important;
+            &:hover {
+                color: $itsm-yellow !important;
+                background-color: $navbar-inverse-bg !important;
+            }
+        }
+        .dropdown-menu {
+            background-color: $navbar-inverse-bg !important;
+            .o_more_dropdown_section_group {
+                color: $itsm-gray !important;
+                background-color: $navbar-inverse-bg !important;
+            }
+            > a:not(.active) {
+                color: $itsm-white !important;
+            }
+
+            > a.active {
+                color: $itsm-yellow !important;
+                background-color: $navbar-inverse-bg !important;
+            }
+
+            > a {
+                &:hover {
+                    color: $itsm-yellow !important;
+                    background-color: $navbar-inverse-bg !important;
+                }
+            }
+
+            .show {
+                color: $itsm-yellow !important;
+                background-color: $navbar-inverse-bg !important;
+            }
+        }
+    }
+}
+.btn-primary,
+.btn-info,
+.btn-outline-primary {
+    background-color: $btn-primary-bg !important;
+    border-color: $btn-primary-border !important;
+    color: $btn-primary-color !important;
+}
+.text-primary {
+    color: $itsm-blue !important;
+}
+
+.btn-fill-primary:hover {
+    border-color: $itsm-yellow-hover !important;
+    color: $btn-primary-color !important;
+    background-color: $itsm-yellow-hover !important;
+}
+.o-form-buttonbox .oe_stat_button .o_button_icon {
+    color: $itsm-blue !important;
+}
+.form-check-input:checked {
+    background-color: $itsm-blue !important;
+}
+
+.o-form-buttonbox .oe_stat_button .o_field_statinfo .o_stat_value {
+    color: $itsm-blue !important;
+}
+
+a.o_project_kanban_box,
+a.oe_kanban_action,
+a.oe_kanban_action_a {
+    color: $itsm-blue !important;
+}
+.o_notebook_headers a,
+.o_field_x2many_list_row_add a,
+.o_breadcrumb a {
+    color: $itsm-blue !important;
+}
+.o_form_field.o_stat_info span {
+    color: $itsm-blue !important;
+}
+// .o_field_widget span{
+//     color: $itsm-blue !important;
+// }
+
+.o_stat_text,
+.o_stat_value {
+    color: $itsm-blue !important;
+}
+
+.btn-link {
+    color: #00685e !important;
+
+    &:hover {
+        background-color: #f5f5f5 !important;
+    }
+}
+.text-success {
+    color: $itsm-blue !important;
+}
+.o_percentpie_widget .o_percentpie_pie {
+    background-color: #00685e !important; /* Color for the filled portion of the pie */
+    color: #ffffff !important; /* Color for the text inside the pie */
+}
+.o_field_percent_pie .o_pie {
+    --PercentPieField-color-active: #00685e !important;
+    --PercentPieField-color-static: rgba(0, 0, 0, 0.15);
+    height: var(--PercentPieField-size, #{$font-size-lg});
+    aspect-ratio: 1;
+    margin-right: var(--PercentPieField-gap, #{map-get($spacers, 2)});
+}
+.bg-primary {
+    background-color: #00685e !important;
+}
+.btn-check:checked + .btn-secondary,
+.btn-check:active + .btn-secondary,
+.btn-secondary:active,
+.btn-secondary.active,
+.show > .btn-secondary.dropdown-toggle {
+    color: #212529;
+    background-color: white !important;
+    border-color: #00685e;
+}
+.progress-bar {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    color: $progress-bar-color;
+    text-align: center;
+    white-space: nowrap;
+    background-color: #00685e;
+}
+
+.o_field_statusbar
+    > .o_statusbar_status
+    > .o_arrow_button.o_arrow_button_current:not(.d-none):disabled,
+.o_field_statusbar_duration
+    > .o_statusbar_status
+    > .o_arrow_button.o_arrow_button_current:not(.d-none):disabled,
+.o_field_statusbar
+    > .o_statusbar_status
+    > .o_arrow_button:not(.d-none):active:not(.o_first),
+.o_field_statusbar_duration
+    > .o_statusbar_status
+    > .o_arrow_button:not(.d-none):active:not(.o_first) {
+    color: white !important;
+    background-color: #00685e !important;
+    font-family: inherit !important;
+}
+
+.o_field_statusbar > .o_statusbar_status > .o_arrow_button:not(.d-none):disabled,
+.o_field_statusbar_duration
+    > .o_statusbar_status
+    > .o_arrow_button:not(.d-none):disabled {
+    color: #00685e !important;
+    border-color: #00685e !important;
+    height: 35px !important;
+    padding: 5px !important;
+    padding-right: 20px !important;
+    padding-left: 20px !important;
+    border-radius: 5px !important;
+    font-family: inherit !important;
+}
+.o_field_statusbar
+    > .o_statusbar_status
+    > .o_arrow_button.o_arrow_button_current:not(.d-none):disabled:after,
+.o_field_statusbar_duration
+    > .o_statusbar_status
+    > .o_arrow_button.o_arrow_button_current:not(.d-none):disabled:after,
+.o_field_statusbar
+    > .o_statusbar_status
+    > .o_arrow_button:not(.d-none):active:not(.o_first):after,
+.o_field_statusbar_duration
+    > .o_statusbar_status
+    > .o_arrow_button:not(.d-none):active:not(.o_first):after {
+    border-left-color: #00685e;
+}
+.o_field_statusbar
+    > .o_statusbar_status
+    > .o_arrow_button:not(.d-none):not(.o_first):before,
+.o_field_statusbar_duration
+    > .o_statusbar_status
+    > .o_arrow_button:not(.d-none):not(.o_first):before,
+.o_field_statusbar
+    > .o_statusbar_status
+    > .o_arrow_button:not(.d-none):not(.o_last):before,
+.o_field_statusbar_duration
+    > .o_statusbar_status
+    > .o_arrow_button:not(.d-none):not(.o_last):before {
+    right: calc(-1em - 1px);
+    border-left-color: #00685e !important;
+}
+
+.btn-secondary {
+    color: #00685e;
+}
+
+// .o_form_view .o_form_label {
+//     font-weight: 700;
+// }
+// .o_form_view .o_group .o_wrap_label .o_form_label{
+//     font-weight: 700;
+// }
+// .o_form_view .o_group .o_wrap_label .o_form_label .o_form_label_readonly{
+//     font-weight: 700;
+// }

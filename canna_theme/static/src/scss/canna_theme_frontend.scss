@@ -1,0 +1,76 @@
+// itsm Colors
+$itsm-blue: #00685e;
+$itsm-yellow: #c5ddda;
+$itsm-btn-text: hsl(0, 0%, 20%);
+$itsm-white: #fff;
+$itsm-blue-bg: #0f1c35;
+
+$navbar-default-link-hover-color: $itsm-yellow;
+
+// Navbar
+
+$navbar-default-bg: $itsm-blue-bg;
+.navbar {
+    background-color: $itsm-blue-bg;
+}
+.navbar-light .navbar-nav .show > .nav-link,
+.navbar-light .navbar-nav .active > .nav-link,
+.navbar-light .navbar-nav .nav-link.show,
+.navbar-light .navbar-nav .nav-link {
+    color: $itsm-yellow !important;
+    font-weight: bolder;
+}
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link:focus {
+    color: $itsm-yellow !important;
+}
+
+// Adjusted the SCSS to resolve an issue in the email marketing editor.
+// The color settings within the editor were not being applied correctly due to the SCSS.
+.btn-primary:not(.o_in_iframe .btn-primary) {
+    background-color: $itsm-blue !important;
+    border-color: $itsm-blue !important;
+    color: #fff !important;
+}
+
+.btn-fill-primary:not(.o_in_iframe .btn-fill-primary),
+.btn-primary:not(.o_in_iframe .btn-primary) {
+    border-color: $itsm-yellow !important;
+}
+
+.btn-fill-secondary:not(.o_in_iframe .btn-fill-secondary),
+.btn-secondary:not(.o_in_iframe .btn-secondary) {
+    background-color: $itsm-blue !important;
+    border-color: $itsm-blue !important;
+    color: #fff !important;
+}
+//
+
+.dropdown-menu {
+    background-color: $itsm-blue-bg !important;
+}
+
+.dropdown-menu > li > a,
+.dropdown-menu > a,
+.navbar-light .dropdown-menu .dropdown-item {
+    color: $itsm-yellow !important;
+    font-weight: bolder !important;
+    background-color: transparent !important;
+}
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus,
+.dropdown-menu > a:hover,
+.dropdown-menu > a:focus,
+.navbar-light .dropdown-menu .dropdown-item:hover,
+.navbar-light .dropdown-menu .dropdown-item:focus {
+    color: $itsm-yellow !important;
+    background-color: transparent !important;
+}
+.justify-content-between a {
+    color: $itsm-blue !important;
+}
+.o_main_navbar .show .dropdowdropdown-toggle,
+.o_main_navbar .show .dropdown-toggle {
+    background-color: #f5f5f5 !important;
+    //border-bottom: 1px solid $one__border-light;
+}

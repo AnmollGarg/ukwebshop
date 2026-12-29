@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_checkout_warning" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.uk.webshop.rules</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="website_shop_checkout" position="inside">
+                <setting id="website_checkout_warning_setting" string="Check Out Warning" help="Warning message displayed during checkout.">
+                    <field name="show_checkout_warning"/>
+                    <div class="content-group mt-2" invisible="not show_checkout_warning">
+                        <field name="checkout_warning"/>
+                    </div>
+                </setting>
+            </block>
+        </field>
+    </record>
+</odoo>

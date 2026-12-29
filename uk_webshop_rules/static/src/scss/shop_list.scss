@@ -1,0 +1,25 @@
+#products_grid.o_wsale_layout_list {
+    .oe_product {
+        --o-wsale-card-thumb-size: 48px;
+        --o-wsale-card-padding: 0.25rem 0;
+        --o-wsale-card-flex-align-items: center;
+    }
+}
+
+.o_cart_product {
+    input.js_quantity {
+        min-width: 34px;
+        padding-left: 0.25rem;
+        padding-right: 0.25rem;
+    }
+
+    .js_add_cart_json {
+        padding-left: 0.35rem;
+        padding-right: 0.35rem;
+    }
+}
+
+.css_quantity input {
+    height: auto !important;
+    max-width: 10ch !important;
+}

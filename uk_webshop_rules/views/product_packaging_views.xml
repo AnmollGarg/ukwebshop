@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_packaging_tree_view_inherit_uk_webshop" model="ir.ui.view">
+        <field name="name">product.packaging.list.inherit.uk_webshop_rules</field>
+        <field name="model">product.packaging</field>
+        <field name="inherit_id" ref="product.product_packaging_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_uom_id']" position="after">
+                <field name="pallet_room"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="stock_package_type_form_inherit_uk_webshop" model="ir.ui.view">
+        <field name="name">stock.package.type.form.inherit.uk_webshop_rules</field>
+        <field name="model">stock.package.type</field>
+        <field name="inherit_id" ref="stock.stock_package_type_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='delivery']/group[1]" position="inside">
+                <field name="is_pallet"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_order_form_inherit_uk_webshop" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.uk_webshop_rules</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list//field[@name='product_uom_qty']" position="after">
+                <field name="pallet_room" string="Pallet Room" sum="Total Pallet Room" optional="show"/>
+            </xpath>
+            <xpath expr="//group[@name='sale_total']" position="attributes">
+                <attribute name="class">oe_subtotal_footer d-flex order-0 order-lg-1 flex-column gap-0</attribute>
+            </xpath>
+            <xpath expr="//group[@name='sale_total']/field[@name='tax_totals']" position="before">
+                <div class="d-flex justify-content-end align-items-baseline gap-3 w-100">
+                    <label for="total_pallet_room" class="o_form_label fw-bold mb-0"/>
+                    <field name="total_pallet_room" nolabel="1" readonly="1" class="oe_inline text-end fw-bold"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

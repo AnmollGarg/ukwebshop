@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Shop List View Header -->
+    <template id="products_list_header" inherit_id="website_sale.products">
+        <xpath expr="//section[@id='o_wsale_products_grid']" position="before">
+            <div class="d-none d-md-flex align-items-center gap-3 border-bottom pb-2 mb-2 small fw-bold text-muted px-3">
+                <div style="width: 100px;">Code</div>
+                <div style="width: 48px;"/>
+                <div class="flex-grow-1">Product</div>
+                <div class="text-end" style="width: 70px;">Packed</div>
+                <div class="text-end" style="width: 80px;">Price</div>
+                <div class="text-end" style="width: 95px;">Pack Price</div>
+                <div class="text-end" style="width: 100px;">Pallet Room</div>
+                <div class="text-end" style="width: 150px;">Order</div>
+            </div>
+        </xpath>
+        <xpath expr="//div[contains(@t-attf-class, 'oe_product')]" position="attributes">
+            <attribute name="t-foreach">td_product['product'].sudo().product_variant_ids</attribute>
+            <attribute name="t-as">product_variant</attribute>
+        </xpath>
+    </template>
+
+    <!-- Shop List View Product Row -->
+    <template id="products_item_packaging" inherit_id="website_sale.products_item">
+        <xpath expr="//div[hasclass('o_wsale_product_information')]" position="attributes">
+            <attribute name="class">o_wsale_product_information position-relative d-flex flex-column flex-md-row align-items-md-center flex-grow-1 flex-shrink-1</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('oe_product_image')]" position="before">
+            <t t-set="variant" t-value="product_variant or product.sudo().product_variant_id"/>
+            <div class="small text-muted ms-3 me-3 text-truncate align-self-center flex-shrink-0" style="width: 100px;">
+                <t t-out="variant.default_code or '-'"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('o_wsale_product_information_text')]" position="attributes">
+            <attribute name="class">o_wsale_product_information_text flex-grow-1</attribute>
+        </xpath>
+        <xpath expr="//h6[hasclass('o_wsale_products_item_title')]/a[1]" position="replace">
+            <a class="text-primary text-decoration-none" itemprop="name" t-att-href="variant.website_url" t-out="variant.with_context(display_default_code=False).display_name"/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_wsale_product_sub')]" position="replace">
+            <t t-set="default_pack" t-value="variant.packaging_ids.filtered(lambda p: p.sales and p.qty &gt;= 1 and not p.package_type_id.is_pallet).sorted(key=lambda p: (p.sequence, p.qty, p.id))[:1]"/>
+            <t t-set="pallet_pkg" t-value="variant.packaging_ids.filtered(lambda p: p.qty &gt; 0 and p.package_type_id.is_pallet)[:1]"/>
+            <t t-set="variant_price" t-value="variant._get_combination_info_variant()['price']"/>
+            <t t-set="product_variant_id" t-value="variant.id"/>
+            <t t-set="cart_order" t-value="website.sale_get_order()"/>
+            <t t-set="cart_qty" t-value="int(sum(cart_order.order_line.filtered(lambda l: l.product_id.id == product_variant_id).mapped('product_uom_qty'))) if cart_order else 0"/>
+            <t t-set="display_qty" t-value="cart_qty if cart_qty &gt; 0 else (default_pack.qty if default_pack else 0)"/>
+            <div class="d-flex flex-wrap flex-md-nowrap align-items-center gap-3 small mt-2 mt-md-0 flex-shrink-0 js_shop_list_metrics"
+                 t-att-data-unit-price="variant_price"
+                 t-att-data-pack-qty="default_pack.qty if default_pack else 0"
+                 t-att-data-pallet-qty="pallet_pkg.qty if pallet_pkg else 0"
+                 t-att-data-currency-symbol="website.currency_id.symbol"
+                 t-att-data-currency-position="website.currency_id.position">
+                <div class="text-muted text-end" style="width: 70px;">
+                    <t t-if="default_pack" t-out="'%g' % default_pack.qty"/>
+                    <t t-else="">-</t>
+                </div>
+                <div class="product_price text-end fw-bold" style="width: 80px;" itemprop="offers" itemscope="itemscope" itemtype="http://schema.org/Offer">
+                    <span t-if="variant_price or not website.prevent_zero_price_sale"
+                          t-out="variant_price"
+                          t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                    <span t-else="" t-field="website.prevent_zero_price_sale_text"/>
+                    <span itemprop="price" style="display:none;" t-esc="variant_price"/>
+                    <span itemprop="priceCurrency" style="display:none;" t-esc="website.currency_id.name"/>
+                </div>
+                <div class="text-end js_shop_pack_price" style="width: 95px;">
+                    <span t-if="display_qty"
+                          t-out="variant_price * display_qty"
+                          t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                    <t t-else="">-</t>
+                </div>
+                <div class="text-end text-muted js_shop_pallet_room" style="width: 100px;">
+                    <t t-if="display_qty and pallet_pkg" t-out="'%g' % round(display_qty / pallet_pkg.qty, 6)"/>
+                    <t t-else="">-</t>
+                </div>
+                <div class="o_wsale_product_btn d-flex align-items-center justify-content-end" style="width: 150px;">
+                    <input name="product_id" t-att-value="product_variant_id" type="hidden"/>
+                    <input name="product_template_id" t-att-value="product.id" type="hidden"/>
+                    <t t-if="product_variant_id and (variant_price or not website.prevent_zero_price_sale)">
+                        <div class="css_quantity input-group input-group-sm" style="width: 150px;" contenteditable="false">
+                            <a href="#" class="btn btn-outline-secondary js_add_cart_json" aria-label="Remove one" title="Remove one">
+                                <i class="fa fa-minus"/>
+                            </a>
+                            <input type="text"
+                                   class="form-control quantity text-center px-1"
+                                   name="add_qty"
+                                   data-min="0"
+                                   t-att-data-product-id="product_variant_id"
+                                   t-att-data-step="int(default_pack.qty) if default_pack else 1"
+                                   t-att-value="str(cart_qty)"/>
+                            <a href="#" class="btn btn-outline-secondary js_add_cart_json" aria-label="Add one" title="Add one">
+                                <i class="fa fa-plus"/>
+                            </a>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Product Detail Page Default Pack Minimum/Step -->
+    <template id="product_page_packaging" inherit_id="website_sale.product">
+        <xpath expr="//t[@t-set='hasQuantities']" position="before">
+            <t t-set="product_variant" t-value="product.sudo().product_variant_id"/>
+            <t t-set="default_pack" t-value="product_variant.packaging_ids.filtered(lambda p: p.sales and p.qty &gt;= 1 and not p.package_type_id.is_pallet).sorted(key=lambda p: (p.sequence, p.qty, p.id))[:1]"/>
+            <t t-set="cart_order" t-value="website.sale_get_order()"/>
+            <t t-set="cart_qty" t-value="int(sum(cart_order.order_line.filtered(lambda l: l.product_id.id == product_variant.id).mapped('product_uom_qty'))) if cart_order else 0"/>
+        </xpath>
+        <xpath expr="//input[@name='add_qty']" position="attributes">
+            <attribute name="t-att-value">str(cart_qty)</attribute>
+            <attribute name="data-min">0</attribute>
+            <attribute name="t-att-data-product-id">product_variant.id</attribute>
+            <attribute name="t-att-data-step">int(default_pack.qty) if default_pack else 1</attribute>
+        </xpath>
+    </template>
+
+    <!-- Cart Lines List View & Packaging Columns -->
+    <template id="cart_lines_packaging" inherit_id="website_sale.cart_lines">
+        <xpath expr="//div[@id='cart_products']/div[1]" position="before">
+            <div class="d-none d-md-flex align-items-center gap-2 border-bottom pb-2 mb-2 small fw-bold text-muted">
+                <div class="flex-grow-1" style="min-width: 0;">Product</div>
+                <div class="text-center text-nowrap flex-shrink-0" style="width: 90px;">Qty</div>
+                <div class="text-end text-nowrap flex-shrink-0" style="width: 80px;">Packed per</div>
+                <div class="text-end text-nowrap flex-shrink-0" style="width: 55px;">Pieces</div>
+                <div class="text-end text-nowrap flex-shrink-0" style="width: 90px;">Pack price</div>
+                <div class="text-end text-nowrap flex-shrink-0" style="width: 100px;">Pallet Room</div>
+                <div class="text-end text-nowrap flex-shrink-0" style="width: 80px;">Line total</div>
+            </div>
+        </xpath>
+        <xpath expr="//div[@id='cart_products']/div[contains(@t-attf-class, 'o_cart_product')]" position="attributes">
+            <attribute name="t-attf-class">o_cart_product d-flex flex-column flex-md-row align-items-md-center gap-2 py-2 border-bottom #{line.linked_line_id and 'optional_product info'}</attribute>
+        </xpath>
+        <xpath expr="//div[@id='cart_products']//div[@style='width: 64px']" position="replace"/>
+        <xpath expr="//div[@id='cart_products']//div[hasclass('flex-grow-1')]" position="attributes">
+            <attribute name="style">min-width: 0;</attribute>
+        </xpath>
+        <xpath expr="//t[@t-call='website_sale.cart_line_description_following_lines']" position="replace"/>
+        <xpath expr="//div[@name='website_sale_cart_line_quantity']/.." position="attributes">
+            <attribute name="class">d-flex flex-wrap flex-md-nowrap align-items-center gap-2 small flex-shrink-0</attribute>
+        </xpath>
+        <xpath expr="//input[hasclass('js_quantity')]" position="attributes">
+            <attribute name="t-att-data-step">int(line.sudo().product_id.packaging_ids.filtered(lambda p: p.sales and p.qty &gt;= 1 and not p.package_type_id.is_pallet).sorted(key=lambda p: (p.sequence, p.qty, p.id))[:1].qty or 1)</attribute>
+        </xpath>
+        <xpath expr="//div[@name='website_sale_cart_line_quantity']" position="attributes">
+            <attribute name="t-attf-class">css_quantity input-group input-group-sm flex-nowrap mb-0 flex-shrink-0</attribute>
+            <attribute name="style">width: 90px;</attribute>
+        </xpath>
+        <xpath expr="//div[@name='website_sale_cart_line_quantity']" position="after">
+            <t t-set="line_pack" t-value="line.sudo().product_id.packaging_ids.filtered(lambda p: p.sales and p.qty &gt;= 1 and not p.package_type_id.is_pallet).sorted(key=lambda p: (p.sequence, p.qty, p.id))[:1] or line.product_packaging_id"/>
+            <div class="text-muted text-end flex-shrink-0" style="width: 80px;">
+                <t t-if="not line._is_not_sellable_line() and line_pack" t-out="'%g' % line_pack.qty"/>
+                <t t-else="">-</t>
+            </div>
+            <div class="text-muted text-end flex-shrink-0" style="width: 55px;">
+                <t t-if="not line._is_not_sellable_line()" t-out="'%g' % line.product_uom_qty"/>
+                <t t-else="">-</t>
+            </div>
+            <div class="text-muted text-end text-nowrap flex-shrink-0" style="width: 90px;">
+                <span t-if="not line._is_not_sellable_line()"
+                      t-out="line._get_displayed_unit_price() * (line_pack.qty if line_pack else 1)"
+                      t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                <t t-else="">-</t>
+            </div>
+            <div class="text-muted text-end flex-shrink-0" style="width: 100px;">
+                <t t-if="not line._is_not_sellable_line() and line.sudo().pallet_room" t-out="'%g' % line.sudo().pallet_room"/>
+                <t t-else="">-</t>
+            </div>
+        </xpath>
+        <xpath expr="//div[@name='website_sale_cart_line_price']" position="attributes">
+            <attribute name="class">mb-0 fw-bold text-end text-nowrap flex-shrink-0</attribute>
+            <attribute name="style">width: 80px;</attribute>
+        </xpath>
+    </template>
+
+    <!-- Cart Checkout Warning -->
+    <template id="cart_checkout_warning" inherit_id="website_sale.cart">
+        <xpath expr="//h3[text()='Order overview']" position="before">
+            <div t-if="website._has_checkout_warning()" class="alert alert-warning mb-3" role="alert">
+                <t t-out="website.checkout_warning"/>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Total Pallet Room & Order Total in Cart Summary -->
+    <template id="cart_total_pallet_room" inherit_id="website_sale.total">
+        <xpath expr="//tr[@id='order_total_untaxed']" position="before">
+            <t t-set="total_pallet_room" t-value="round(sum(website_sale_order.website_order_line.sudo().mapped('pallet_room')), 6)"/>
+            <tr id="order_total_pallet_room"
+                t-att-data-total-pallet-room="str(total_pallet_room)"
+                t-att-data-amount-total="str(website_sale_order.amount_total)">
+                <td class="ps-0 pt-0 pb-2 border-0 text-muted" colspan="2">
+                    Total Pallet Room
+                </td>
+                <td class="text-end pe-0 pt-0 pb-2 border-0">
+                    <span t-out="'%g' % total_pallet_room"/>
+                </td>
+            </tr>
+        </xpath>
+    </template>
+</odoo>

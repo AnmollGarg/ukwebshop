@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mail_template_uk_wholesale_order_confirmation" model="mail.template">
+            <field name="name">UK Wholesale Order Confirmation</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="subject">Wholesale Order Confirmation - CANNA UK</field>
+            <field name="email_from">{{ (object.user_id.email_formatted or object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="description">Customer order confirmation email for UK wholesale orders.</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p style="margin: 0 0 12px 0;">
+        Dear <t t-out="object.partner_id.name or ''"/>,
+    </p>
+    <p style="margin: 0 0 12px 0;">
+        We have received your order (Ref#: <strong t-out="object.name or ''"/>) and will dispatch it as soon as possible.
+    </p>
+    <p style="margin: 0 0 12px 0;">
+        Please check the following order information:<br/>
+        Special Note:
+        <t t-if="object.note" t-out="object.note"/>
+    </p>
+    <table style="border-collapse: collapse; margin-bottom: 12px;">
+        <t t-foreach="object.order_line.filtered(lambda l: not l.display_type and not l._is_not_sellable_line())" t-as="line">
+            <tr>
+                <td style="padding: 2px 24px 2px 0; white-space: nowrap;">
+                    Item: <t t-out="line.product_id.default_code or ''"/>
+                </td>
+                <td style="padding: 2px 0; white-space: nowrap;">
+                    Quantity: <t t-out="'%g' % line.product_uom_qty"/>
+                </td>
+            </tr>
+        </t>
+    </table>
+    <p style="margin: 0 0 12px 0;">
+        Total: <strong t-out="format_amount(object.amount_total, object.currency_id) or ''"/>
+    </p>
+    <p style="margin: 0;">
+        If you have any queries in relation to the above order please contact us by calling <t t-out="object.company_id.phone or '+31 162 494 843'"/>
+    </p>
+</div>
+            </field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+    </data>
+</odoo>

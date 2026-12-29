@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Force List-only layout on /shop and hide Grid/List toggle -->
+    <template id="products_list_only" inherit_id="website_sale.products">
+        <xpath expr="//div[@id='products_grid']" position="attributes">
+            <attribute name="t-attf-class">o_wsale_layout_list {{'col-lg-9' if hasLeftColumn else 'col-12'}}</attribute>
+        </xpath>
+        <xpath expr="//div[@id='products_grid']/t[@t-if='opt_wsale_categories_top']" position="replace"/>
+        <xpath expr="//div[@id='products_grid']/t[@t-call='website_sale.products_breadcrumb']" position="before">
+            <t t-if="opt_wsale_categories_top" t-call="website_sale.filmstrip_categories"/>
+        </xpath>
+    </template>
+
+    <record id="website_sale.add_grid_or_list_option" model="ir.ui.view">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- Disable Price Range filter -->
+    <record id="website_sale.filter_products_price" model="ir.ui.view">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- Disable Attributes & Variants filter (e.g. Litre 1, 5, 10) -->
+    <record id="website_sale.products_attributes" model="ir.ui.view">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- Hide Promo / Discount Code input on Cart & Checkout -->
+    <record id="website_sale.reduction_code" model="ir.ui.view">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- Remove Pricelist dropdown from shop and offcanvas -->
+    <template id="hide_pricelist_dropdown" inherit_id="website_sale.pricelist_list">
+        <xpath expr="//div[contains(@t-attf-class, 'o_pricelist_dropdown')]" position="replace"/>
+    </template>
+
+    <!-- Keep top categories filmstrip visible when a top-level category without children is opened -->
+    <template id="keep_filmstrip_categories_visible" inherit_id="website_sale.filmstrip_categories">
+        <xpath expr="//div[hasclass('o_wsale_filmstip_container')]" position="before">
+            <t t-if="not entries" t-set="entries" t-value="categories"/>
+        </xpath>
+    </template>
+
+    <!-- My Account page greeting -->
+    <template id="portal_my_home_greeting" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[@id='oe_structure_portal_my_home_1']" position="before">
+            <h3 class="my-3">Hello <t t-out="user_id.name"/>,</h3>
+        </xpath>
+    </template>
+</odoo>
