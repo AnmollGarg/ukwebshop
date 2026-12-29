@@ -7,6 +7,7 @@
     'license': 'LGPL-3',
     'depends': ['website_sale', 'stock'],
     'data': [
+        'data/package_type_data.xml',
         'data/mail_template_data.xml',
         'data/mail_template_distrifill.xml',
         'data/mail_template_confirmation.xml',

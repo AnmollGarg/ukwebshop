@@ -6,7 +6,6 @@
     'license': 'LGPL-3',
     'depends': ['website_sale'],
     'data': [
-        'data/products_data.xml',
         'views/templates.xml',
     ],
     'installable': True,

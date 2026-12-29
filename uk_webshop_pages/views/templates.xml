@@ -20,11 +20,6 @@
         <field name="active" eval="False"/>
     </record>
 
-    <!-- Disable Attributes & Variants filter (e.g. Litre 1, 5, 10) -->
-    <record id="website_sale.products_attributes" model="ir.ui.view">
-        <field name="active" eval="False"/>
-    </record>
-
     <!-- Hide Promo / Discount Code input on Cart & Checkout -->
     <record id="website_sale.reduction_code" model="ir.ui.view">
         <field name="active" eval="False"/>

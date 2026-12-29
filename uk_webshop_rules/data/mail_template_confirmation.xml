@@ -20,7 +20,7 @@
     <p style="margin: 0 0 12px 0;">
         Please check the following order information:<br/>
         Special Note:
-        <t t-if="object.note" t-out="object.note"/>
+        <t t-if="not is_html_empty(object.note) and '/terms' not in (object.note or '') and object.note != object.company_id.invoice_terms" t-out="object.note"/>
     </p>
     <table style="border-collapse: collapse; margin-bottom: 12px;">
         <t t-foreach="object.order_line.filtered(lambda l: not l.display_type and not l._is_not_sellable_line())" t-as="line">
